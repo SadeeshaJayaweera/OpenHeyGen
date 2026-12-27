@@ -1,9 +1,9 @@
 import type { Stage } from '@openheygen/contracts';
+import { BrandMark } from '@openheygen/ui-theme';
 import { AudioLines, Blocks, SmilePlus, type LucideIcon } from 'lucide-react';
 import { sourceState } from '../pages/common/sources.tsx';
 import { useApp } from '../services.tsx';
 import { StubButton } from '../stubs/ui.tsx';
-import { Mark } from './mark.tsx';
 
 const JOBS: Array<{ stage: Stage; label: string; Icon: LucideIcon }> = [{ stage: 'voice', label: 'Voice', Icon: AudioLines }, { stage: 'talking-photo', label: 'Animation', Icon: SmilePlus }];
 export function useSourceRows() {
@@ -14,7 +14,7 @@ export function useSourceRows() {
   });
 }
 export function AskPill() {
-  return <StubButton stub="ask-assistant" className="sh-pill sh-ask"><i><Mark size={20} /></i><span>Ask Vee</span></StubButton>;
+  return <StubButton stub="ask-assistant" className="sh-pill sh-ask"><i><BrandMark /></i><span>Ask Vee</span></StubButton>;
 }
 export function SourcesPill({ current }: { current: boolean }) {
   const rows = useSourceRows(); const summary = rows.map((r) => `${r.label}: ${r.text}`).join('. ');

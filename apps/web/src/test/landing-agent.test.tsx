@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** The public page at the bare address, and the video agent it hands its prompt to. */
 import 'fake-indexeddb/auto';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import type { ProviderAdapter } from '@openheygen/contracts';
 import { createProject, openStore, type StudioStore } from '@openheygen/studio-core';
 import { act } from 'react';
@@ -53,9 +53,17 @@ const useWriter = () => { localStorage.setItem('ov.settings', JSON.stringify({ s
 test('the bare address is the public page, always light, and the app takes over with the chosen theme', async () => {
   localStorage.setItem('ov.settings', JSON.stringify({ theme: 'dark' })); await open('');
   expect((await one('.site h1')).textContent).toBe('Turn your script into an avatar video'); expect(document.title).toMatch(/^OpenHeyGen: /);
-  expect(document.documentElement.dataset.theme).toBe('light'); expect(document.querySelector('.site-brand svg')).not.toBeNull();
+  expect(document.documentElement.dataset.theme).toBe('light');
   await act(async () => { location.hash = '#/home'; }); await one('.sh-app[data-page=home]'); await until('the dark theme', () => document.documentElement.dataset.theme === 'dark');
   await act(async () => { location.hash = '#/'; }); await one('.site'); expect(document.documentElement.dataset.theme).toBe('light'); expect(errors.mock.calls).toEqual([]);
+});
+
+test('the header and footer use the mark and wordmark from the README brand kit', async () => {
+  await open('#/');
+  for (const [section, asset] of [['header', 'mark.svg'], ['footer', 'logo-on-light.svg']]) {
+    const image = await one<HTMLImageElement>(`${section} .site-brand img`);
+    expect(readFileSync(`apps/web/public/${image.getAttribute('src')}`, 'utf8')).toBe(readFileSync(`docs/brand/${asset}`, 'utf8'));
+  }
 });
 
 test('every link of the public page leads to a page or a file that exists, and it says who it is not', async () => {

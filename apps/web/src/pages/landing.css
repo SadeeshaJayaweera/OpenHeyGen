@@ -51,7 +51,13 @@
 .site-news strong { display: inline-flex; align-items: center; gap: 6px; color: var(--link); font-weight: 630; }
 .site-news:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%; padding: 0 clamp(12px, 1.6vw, 26px); }
-.site-brand { display: inline-flex; gap: 8px; align-items: center; font: 720 20px/1 var(--font-display); letter-spacing: -.04em; }
+.site-brand { display: inline-flex; flex: none; align-items: center; min-height: 44px; }
+.site-nav .site-brand {
+  flex-direction: column; justify-content: center; align-items: flex-start;
+  font: 750 22px/.91 var(--font-display); letter-spacing: -.045em;
+}
+.site-brand span:first-child { display: flex; align-items: center; gap: .09em; }
+.site-nav .site-brand img { width: 1em; height: 1em; }
 .site-links, .site-actions { display: flex; align-items: center; gap: clamp(2px, .4vw, 7px); }
 .site-links { height: 100%; }
 .site-disclosure { display: flex; align-items: center; height: 100%; }
@@ -224,6 +230,7 @@
 .site-questions summary::-webkit-details-marker { display: none; }
 .site-questions p { margin-bottom: 24px; max-width: 65ch; }
 .site-footer { padding: 64px 0 72px; border-top: 1px solid var(--line); background: var(--surface-2); }
+.site-footer .site-brand img { max-width: 100%; height: auto; }
 .site-footer .site-width { display: grid; grid-template-columns: 1.6fr repeat(3,1fr); gap: 40px; }
 .site-footer .site-width > div { display: flex; flex-direction: column; gap: 9px; align-items: start; }
 .site-footer h3 { font-size: 16px; margin-bottom: 7px; }
@@ -299,8 +306,7 @@
   .site-news > span { display: none; }
   .site-news strong { gap: 4px; }
   .site .site-toggle { margin-right: -4px; }
-  .site-brand { gap: 6px; font-size: 18px; }
-  .site-brand svg { width: 27px; height: 27px; }
+  .site-nav .site-brand { font-size: 20px; }
   .site-nav { padding-inline: 10px; gap: 6px; }
   .site-actions { gap: 5px; }
   .site-git { display: none; }

@@ -1,16 +1,9 @@
 import { X } from 'lucide-react';
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 export { BRAND } from './brand.ts';
 
-const PLAY = 'M12.2 10.1c0-1.15 1.24-1.86 2.23-1.28l8.6 5.02c.98.57.98 1.99 0 2.56l-8.6 5.02c-.99.58-2.23-.13-2.23-1.28V10.1Z';
-/** Our own mark, drawn as in apps/web/public/icon.svg. plain leaves out the tile and takes the colour of the text around it. */
-export function BrandMark({ size = 26, plain, className }: { size?: number; plain?: boolean; className?: string }) {
-  const fill = useId();
-  if (plain) return <svg className={className} width={size} height={size} viewBox="7 6 19 19" fill="currentColor" aria-hidden="true"><circle cx="10.2" cy="10.5" r="1.9" opacity=".6" /><path d={PLAY} /></svg>;
-  return <svg className={className} width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true" style={{ flex: 'none', display: 'block' }}>
-    <defs><linearGradient id={fill} x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#00C3FF" /><stop offset="55%" stopColor="#5B6CF9" /><stop offset="100%" stopColor="#8A4FFF" /></linearGradient></defs>
-    <rect width="32" height="32" rx="9" fill={`url(#${fill})`} /><path d={PLAY} fill="#fff" /><circle cx="10.2" cy="10.5" r="1.9" fill="#DFF8FF" />
-  </svg>;
+export function BrandMark({ size = 26 }: { size?: number }) {
+  return <img src="./icon.svg" width={size} height={size} alt="" />;
 }
 
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'default' | 'primary' | 'danger' | 'quiet'; block?: boolean };

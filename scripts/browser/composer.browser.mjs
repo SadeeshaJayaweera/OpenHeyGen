@@ -1,5 +1,23 @@
 import { button, choosePresenter, createVideo, expect, script, test } from './fixtures.mjs';
 
+test('both brand links return to the composer without clearing a draft', async ({ page }) => {
+  await page.goto('./#/');
+  await script(page).fill('A first draft.');
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 720 });
+    for (const section of ['header', 'footer']) {
+      const logo = page.locator(section).getByRole('link', { name: 'OpenHeyGen', exact: true });
+      await expect(logo).toHaveCount(1);
+      await expect.poll(() => logo.locator('img').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+      await page.locator('footer').scrollIntoViewIfNeeded();
+      await expect(script(page)).not.toBeInViewport();
+      await logo.click();
+      await expect(script(page)).toBeInViewport();
+      await expect(script(page)).toHaveValue('A first draft.');
+    }
+  }
+});
+
 test('a pointer click pins each open navigation menu until dismissed', async ({ page }) => {
   await page.goto('./');
   const nav = page.getByRole('navigation', { name: 'Primary' });

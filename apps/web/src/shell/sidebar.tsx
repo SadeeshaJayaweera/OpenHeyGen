@@ -1,9 +1,8 @@
-import { BRAND, IconButton } from '@openheygen/ui-theme';
+import { BRAND, BrandMark, IconButton } from '@openheygen/ui-theme';
 import { CodeXml, Menu, PanelLeft, UserRound, UserRoundPlus, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { sections, type Section, type SectionId } from '../features.ts';
 import { StubButton } from '../stubs/ui.tsx';
-import { Mark } from './mark.tsx';
 import { Panel, type Place } from './panel.tsx';
 import { Preferences } from './preferences.tsx';
 import { AskPill } from './top-actions.tsx';
@@ -14,7 +13,7 @@ function Rail({ page, section, onNavigate, top, foot }: RailProps) {
   const [menu, setMenu] = useState(false);
   return <div className="sh-rail">{top}
     <nav aria-label="Main"><ul>{sections.map((s, i) => <li key={s.id} className={i && s.group !== sections[i - 1]!.group ? 'sh-apart' : undefined}>
-      <a className="sh-tile" data-section={s.id} href={`#/${s.page}`} aria-current={s.id !== section ? undefined : s.page === page ? 'page' : 'true'} onClick={s.id === 'home' ? onNavigate : undefined}><i>{s.id === 'home' ? <Mark size={26} /> : <s.icon size={24} strokeWidth={1.75} aria-hidden="true" />}</i>{s.label}</a></li>)}</ul></nav>
+      <a className="sh-tile" data-section={s.id} href={`#/${s.page}`} aria-current={s.id !== section ? undefined : s.page === page ? 'page' : 'true'} onClick={s.id === 'home' ? onNavigate : undefined}><i>{s.id === 'home' ? <BrandMark size={32} /> : <s.icon size={24} strokeWidth={1.75} aria-hidden="true" />}</i>{s.label}</a></li>)}</ul></nav>
     <div className="sh-foot">{foot}
       <StubButton stub="code-access" className="icon-btn" aria-label="Make videos from code"><CodeXml size={22} aria-hidden="true" /></StubButton>
       <StubButton stub="invite-people" className="icon-btn" aria-label="Invite people"><UserRoundPlus size={21} aria-hidden="true" /></StubButton>

@@ -171,7 +171,10 @@ export function SiteNavigation({ start }: { start: Start }) {
   return <header ref={header} className="site-header" onKeyDown={keys}
     onPointerLeave={() => { cancel(); if (!mobile && !pinned) timer.current = setTimeout(close, 150); }}>
     <div className="site-nav">
-      <a className="site-brand" href="#/" onClick={close}><BrandMark size={32} />{BRAND.name}</a>
+      <a className="site-brand" href="#" aria-label={BRAND.name} onClick={close}>
+        <span>{BRAND.words[0]}<BrandMark size={22} /></span>
+        <span>{BRAND.words[1]}</span>
+      </a>
       <nav className="site-links" id="site-links" data-open={mobile} aria-label="Primary">
         {sections.map((section, i) => <div key={section.name} className="site-disclosure" onPointerEnter={(e) => { if (e.pointerType === 'mouse') hover(i); }} onPointerLeave={cancel}>
           <button type="button" className="site-trigger" ref={(el) => { triggers.current[i] = el; }}
