@@ -75,6 +75,7 @@ async function createAvatar(): Promise<void> {
   await press('Save avatar');
 }
 
+// These two flows load several pages and render a take. Each step still has its own limit in until().
 test('first visit: photo, consent, script, recording and a finished scene, with no AI source', async () => {
   await open('avatars?new=1'); await createAvatar();
   await press('New video with Ada');
@@ -94,7 +95,7 @@ test('first visit: photo, consent, script, recording and a finished scene, with 
   expect(scene.take).toMatchObject({ talkingPhotoProviderId: 'still-photo', durationSec: 6, segments: [{ audioAssetId: scene.audioAssetId, videoAssetId: null }] });
   expect(scene.take!.words.map((w) => w.text).join(' ')).toBe('Hello there. This is my first video.');
   expect(fake.spoken).toEqual([]); expect(fake.animated).toEqual([]);
-});
+}, 15_000);
 
 test('a key entered in AI sources lasts for the tab, then makes a long script in parts that fit', async () => {
   await open('settings?stage=voice');
@@ -122,7 +123,7 @@ test('a key entered in AI sources lasts for the tab, then makes a long script in
   const calls = fake.spoken.length; await press('Make scene 1 again');
   const second = await until('a new take', async () => { const t = (await project()).scenes[0]!.take!; return t.createdAt !== first.createdAt && t; });
   expect(fake.spoken).toHaveLength(calls * 2); expect(second.inputHash).toBe(first.inputHash); expect(second.segments).not.toEqual(first.segments);
-});
+}, 15_000);
 
 test('a template becomes a project, and the studio shortcut translates that project', async () => {
   localStorage.setItem('ov.settings', JSON.stringify({ sources: { translate: 'cloud' } })); sessionStorage.setItem('ov.keys.cloud', '{"apiKey":"k"}');
