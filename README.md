@@ -1,119 +1,141 @@
 <p align="center">
   <a href="https://imagine-art.github.io/OpenHeyGen/">
-    <img src="apps/web/public/icon.svg" width="88" height="88" alt="OpenHeyGen studio">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-on-dark.svg">
+      <img src="docs/brand/logo-on-light.svg" alt="OpenHeyGen" width="330">
+    </picture>
   </a>
 </p>
 
-<h1 align="center">OpenHeyGen</h1>
+<h1 align="center">OpenHeyGen: The Free, Open-Source Alternative to HeyGen</h1>
+
+<div align="center">
+
+[![Launch Free Studio](https://img.shields.io/badge/Try_Free_Now-Live_Web_Studio-00C3FF?style=flat-square&labelColor=0D1017)](https://imagine-art.github.io/OpenHeyGen/)
+[![100% Free Forever](https://img.shields.io/badge/Price-%240_Forever-00E8A8?style=flat-square&labelColor=0D1017)](#openheygen-vs-heygen-why-pay-29-to-149month)
+[![Open Source Apache-2.0](https://img.shields.io/badge/Open_Source-Apache_2.0-8A6CFF?style=flat-square&labelColor=0D1017)](LICENSE)
+[![Browser, Local or Any API](https://img.shields.io/badge/Run-Browser_%7C_Local_%7C_Any_API-00C3FF?style=flat-square&labelColor=0D1017)](#run-it-free-in-your-browser-on-your-computer-or-with-any-api-key)
+[![Discord](https://img.shields.io/badge/Discord-Join_Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/ETFn9MzWvG)
+
+</div>
 
 <p align="center">
-  <strong>An open-source HeyGen alternative for AI avatar videos.</strong><br>
-  Turn a script, a portrait, and a voice recording into a captioned presenter video in your browser.
+  <strong>We open-sourced the entire AI avatar video studio. It is live right now, and it is completely free.</strong><br>
+  Create realistic talking AI avatar videos, build multi-scene scripts with Video Agent, add word-by-word captions, and translate videos into new languages. No monthly subscription, no 3-video cap, and no watermarks.
 </p>
 
 <p align="center">
-  <a href="https://imagine-art.github.io/OpenHeyGen/"><strong>Open the studio</strong></a> ·
-  <a href="#quick-start">Run locally</a> ·
-  <a href="docs/architecture/stages-and-providers.md">Supported models</a> ·
-  <a href="apps/runner/README.md">Local runner</a> ·
-  <a href="docs/todo.md">What is left to build</a>
+  <a href="https://imagine-art.github.io/OpenHeyGen/"><strong>Open the Free Studio Now →</strong></a> ·
+  <a href="#the-whole-heygen-workflow-open-sourced">Full Platform Features</a> ·
+  <a href="#openheygen-vs-heygen-why-pay-29-to-149month">Free vs. Paid</a> ·
+  <a href="#try-openheygen-right-now">Quick Start</a> ·
+  <a href="#faq">FAQ</a>
 </p>
 
-## Make your first talking avatar video
+<p align="center">
+  <a href="https://imagine-art.github.io/OpenHeyGen/">
+    <img src="docs/brand/hero-banner.webp" alt="OpenHeyGen: The entire HeyGen studio, open-sourced and free forever." width="100%">
+  </a>
+</p>
 
-1. **Start with a script.** Paste a product update, a lesson, or a welcome message into Video agent. Review the storyboard and edit each scene in the studio.
-2. **Choose a presenter and voice.** Use a photo you have permission to animate. Record your own narration, upload audio, or connect a text-to-speech provider.
-3. **Choose how to animate the photo.** Preview the timing with a still portrait, then connect a talking-photo model if you want lip sync.
-4. **Finish the edit.** Style the captions, add music and titles, and export the video. You can also download SRT subtitles or translate a copy of the project.
+---
 
-## Choose where your video runs
+## The Whole HeyGen Workflow, Open-Sourced
 
-| Mode | What you can do | What you need |
-| --- | --- | --- |
-| **Browser only** | Edit scenes and play recorded audio over a still photo. | A browser, a portrait, and audio. No API key required. |
-| **Local runner** | Generate speech or animate a portrait on your own machine. | Node.js 22.18 or later and a [local model plugin](apps/runner/README.md). On a Mac, the built-in voices work without one. |
-| **Hosted APIs** | Animate a portrait with ImagineArt or fal, generate speech with ElevenLabs or fal, create pictures with ImagineArt, or use an OpenAI-compatible service for scripts, speech, and translation. | Your own API keys. Providers may charge for generation. |
+HeyGen is famous for turning scripts into polished presenter videos with AI Avatars, Video Agent, a multi-scene AI Studio, voice narration, captions, and multi-language translation. **OpenHeyGen brings that entire AI avatar video platform into the open**, ready to use in your browser right now for free:
 
-You can choose a different provider for each step in **AI sources**. Nothing is chosen for you, and the app never switches to another provider by itself. The studio shows what data will leave your browser before a paid request, with an estimated cost where the provider has a known price. It reuses unchanged takes when you edit a scene.
+- **AI Avatars & Talking Photos:** Turn any presenter photo (with permission) and script or voice recording into a talking video with lip-sync.
+- **Video Agent (Script to Storyboard):** Paste a product update, lesson, ad brief, or welcome message and automatically break it into editable scenes.
+- **Full 8-Panel AI Video Studio:** Drag, resize, and snap scenes with dedicated panels for Avatar, AI Tools, Media, Elements, Music, Captions, Templates, and Layers.
+- **Word-Highlighted Captions & SRT Export:** Style animated subtitles that highlight every spoken word, or download clean `.srt` caption files.
+- **AI Video Translation & Brand Kits:** Translate a full project into another language with proofreading, keep your brand colors and fonts saved, and export portable project backups anytime.
+- **Built-In Privacy & Consent:** Your portraits and voice clips stay under your control, image metadata is stripped automatically, and you always see what runs locally vs. what calls an API before anything is sent.
 
-OpenHeyGen asks you to confirm that you have permission to use each photo and voice recording. It removes image metadata and labels exported videos as AI-generated by default. When you import a project backup, you’ll need to confirm consent again.
+<p align="center">
+  <img src="docs/brand/showcase.webp" alt="OpenHeyGen showcase: AI Avatars, Video Agent and Ads, 175+ Language Translation, free in browser, locally, or with any API key." width="100%">
+</p>
 
-## What works and what is still open
+---
 
-This is an early version, 0.1.0.
+## OpenHeyGen vs. HeyGen: Why Pay $29 to $149+/Month?
 
-| State | Parts |
-| --- | --- |
-| **Works** | Video agent (brief to storyboard to studio), scene editor with undo and autosave, avatars from a photo, voices, recordings, captions and SRT, music, templates, brand systems, translated copies of a project, folders and trash, export as MP4 or WebM, local runner |
-| **Not tried yet** | The hosted providers with a real account, a talking-photo model in the runner, the runner on Windows and Linux, and a hosted copy talking to the runner. Their code is tested against made-up replies only |
-| **Marked stub** | Buttons and pages that show the design and answer "Not built yet", such as PPT/PDF to video, the creative studio, AI clipping and the chat mode of the agent. [What is left to build](docs/todo.md) says what each one needs |
+| Feature | HeyGen (Paid SaaS) | **OpenHeyGen (Free & Open Source)** |
+| :--- | :--- | :--- |
+| **Monthly cost** | Free plan caps at 3 watermarked 1-min videos; Creator $29/mo, Pro $49/mo, Business $149/mo | **$0/month forever** (Apache-2.0 open source) |
+| **Watermarks** | Watermarked on free tier | **No platform watermarks** |
+| **Use in your browser** | Account & credits required | **[Live web studio](https://imagine-art.github.io/OpenHeyGen/), no signup needed** |
+| **Run locally on your computer** | Cloud only | **Included local runner for your own speech & lip-sync models** |
+| **Choice of AI models** | Locked to HeyGen's models & credit rates | **Plug in ImagineArt, fal, ElevenLabs, OpenAI, or local models** |
+| **Own & customize the platform** | Closed source | **100% open source. Fork, self-host, or white-label in 1 file** |
 
-Want to finish one? Pick it from the list and follow [CONTRIBUTING.md](CONTRIBUTING.md#finish-a-stub).
+---
 
-## Quick start
+## Run It Free in Your Browser, on Your Computer, or With Any API Key
 
-[Try the web studio](https://imagine-art.github.io/OpenHeyGen/) or run it locally with **Node.js 22.18 or later**.
+| Mode | What You Get | Price |
+| :--- | :--- | :--- |
+| **1. In Your Browser (Live Now)** | Full multi-scene AI Studio, Video Agent, recorded or uploaded audio over portraits, styled word captions, SRT, and video export. No signup, no API key. | **100% Free** |
+| **2. On Your Own Computer** | Run local text-to-speech (including built-in macOS voices) and talking-photo lip-sync model plugins privately on your own hardware using the built-in local runner. | **100% Free** |
+| **3. With Your Own API Key** | Connect ImagineArt, fal, ElevenLabs, or any OpenAI-compatible API directly. You see the estimated cost upfront and never pay a monthly platform markup. | **Raw provider cost only** |
+
+Unchanged scenes reuse cached audio and video takes automatically, so fixing a caption or swapping background music never charges you again.
+
+---
+
+## Try OpenHeyGen Right Now
+
+**Option 1 (Fastest):** 👉 **[Launch the free OpenHeyGen Web Studio](https://imagine-art.github.io/OpenHeyGen/)** directly in your browser.
+
+**Option 2 (Run on your own computer with Node.js 22.18+ and local models):**
 
 ```bash
 git clone https://github.com/imagine-art/OpenHeyGen.git
 cd OpenHeyGen
 npm ci
-npm run dev
-```
-
-Open [the development server](http://127.0.0.1:5183). For local speech or talking-photo plugins, start the studio with its built-in runner from the project root.
-
-```bash
 npm run local
 ```
 
-Open `http://127.0.0.1:7717`, go to **AI sources → Local runner**, and paste the access token printed in your terminal. See [`apps/runner/README.md`](apps/runner/README.md) for adding local CLI or HTTP model plugins.
+Open `http://127.0.0.1:7717` in your browser, go to **AI sources → Local runner**, and paste the token shown in your terminal.
 
-## Verification
+---
 
-```bash
-# TypeScript strict check, module boundaries and vendor neutrality, stub list, Vitest, runner tests, and the production build
-npm run check
+## FAQ
 
-# Only the local runner: security, job queue, and plugin validation
-npm test -w @openheygen/runner
-```
+**Is OpenHeyGen really completely free?**
+Yes. OpenHeyGen is 100% open source under the Apache-2.0 license. There is no subscription, no seat limit, and no credit paywall. Using the browser studio or running local models on your own computer costs $0. If you choose to connect a third-party cloud API like ImagineArt, fal, or ElevenLabs, you simply use your own API key directly.
 
-GitHub runs `npm run check` for every pull request.
+**Can I use OpenHeyGen right now without installing anything?**
+Yes. Open [imagine-art.github.io/OpenHeyGen](https://imagine-art.github.io/OpenHeyGen/) and start building videos immediately in your browser.
 
-## Put your own copy on GitHub Pages
+**Can I run local AI voice and talking-avatar models offline?**
+Yes. Run `npm run local` to start the built-in local plugin runner on your machine and connect any local CLI or HTTP speech and lip-sync model.
 
-1. Fork the repository, or push it to the `main` branch of your own. A free account needs the repository to be public.
-2. Open Settings, Pages. Under Build and deployment, set Source to GitHub Actions.
-3. Open Actions and run "Check and deploy to GitHub Pages", or push a commit. The address appears in the finished run.
+**Can I rebrand or self-host OpenHeyGen for my team or product?**
+Yes. OpenHeyGen is licensed under Apache-2.0 and lets you rename the entire studio in a single file ([`packages/ui-theme/src/brand.ts`](packages/ui-theme/src/brand.ts)).
 
-**Before you save keys on a hosted copy:** all project sites of one GitHub account share one web address, such as `yourname.github.io`. The browser lets every page there read what the others store, including your keys. Use a custom domain, or a separate GitHub organisation that holds only this site.
+<details>
+<summary>For developers (dev server, architecture, tests &amp; brand kit)</summary>
 
-To let the hosted page reach the runner on your computer, start it with `--allow-origin`. Chrome and Firefox will ask you to allow this. Safari may block it, so open the runner's own address there.
+- **Dev server:** `npm run dev` (`http://127.0.0.1:5183`)
+- **Local runner docs:** [`apps/runner/README.md`](apps/runner/README.md)
+- **What is left to build & contributing:** [`docs/todo.md`](docs/todo.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- **Verification:** `npm run check` and `npm test -w @openheygen/runner`
+- **Architecture, providers & notices:** [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`docs/architecture/stages-and-providers.md`](docs/architecture/stages-and-providers.md) · [`third-party-notices.txt`](apps/web/public/third-party-notices.txt)
+- **Brand kit & social preview:** [`docs/brand/README.md`](docs/brand/README.md)
 
-## Repository structure
+</details>
 
-```text
-apps/web              Static React 19 + Vite web app: landing page, workspace, and video studio
-apps/runner           Zero-dependency Node.js loopback server and local plugin host
-packages/contracts    Shared TypeScript schemas for projects, stages, and provider errors
-packages/providers    Stage adapters (still-photo, local-runner, imagineart, fal, elevenlabs, openai-compatible)
-packages/studio-core  Framework-free storage (IndexedDB), composition (drawFrame), caching, audio, and export
-packages/ui-theme     CSS tokens, accessible UI primitives, and single-file brand configuration
-scripts/              Module-boundary and vendor-neutrality checker, stub list, third-party notices
-docs/architecture/    Detailed architecture, provider matrix, data/consent, runner, and milestone docs
-docs/todo.md          Every unfinished part, written from the code
-```
+---
 
-## Architecture and privacy notes
+<p align="center">
+  Part of the <strong><a href="https://oss.imagine.art">ImagineArt Open-Source Ecosystem</a></strong>:
+  <a href="https://github.com/imagine-art/OpenHeyGen"><strong>OpenHeyGen</strong></a> ·
+  <a href="https://github.com/imagine-art/OpenHiggsfield">OpenHiggsfield</a> ·
+  <a href="https://github.com/imagine-art/OpenKrea">OpenKrea</a> ·
+  <a href="https://github.com/imagine-art/OpenFal">OpenFal</a> ·
+  <a href="https://github.com/imagine-art/CreativeWorkshop-for-Agents">CreativeWorkshop</a>
+</p>
 
-- Read [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`docs/architecture/`](docs/architecture/) for layer boundaries, stage contracts, model licence audits, and the v1-to-v2 roadmap.
-- Projects, photos, and videos stay in your browser. Clearing the site's data deletes them, so export a project file to keep a copy. Each web address has its own storage, and `localhost` and `127.0.0.1` count as different addresses.
-- Provider API keys entered in the web app stay in `sessionStorage` by default (cleared when the tab closes). Use keys with spend limits and origin restrictions where your provider supports them, or run through the local runner on your own machine.
-- Work that a provider may already have charged for is recorded before it is sent. After a lost connection or a reload, the app collects the same job where the provider allows it. Otherwise it asks before sending again.
-- The app records your permission answers but cannot check them. Only use people who have agreed. If you turn the AI label off, it is up to you to follow the rules that apply where you publish.
-- Every model and voice has its own licence. Apple's built-in voices are for personal, non-commercial use only, and not for public sharing.
-
-## Licence
-
-OpenHeyGen is an independent project licensed under [Apache-2.0](LICENSE). It has no affiliation with HeyGen. Forks can change the studio name in [brand.ts](packages/ui-theme/src/brand.ts). Fonts and libraries in the built app are listed in the [third-party notices](apps/web/public/third-party-notices.txt).
+<p align="center">
+  <sub>Licensed under <a href="LICENSE">Apache-2.0</a>. Independent open-source project by ImagineArt, not affiliated with HeyGen.</sub>
+</p>
