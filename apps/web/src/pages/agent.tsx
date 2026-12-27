@@ -113,7 +113,7 @@ export default function VideoAgent() {
         <VoicePart value={voice} onChange={(voice) => patch({ voice })} />
         <BrandPart kits={kits} value={kit} onChange={(id) => patch({ kitId: id ?? '' })} />
       </div>
-      <textarea dir="auto" ref={ideaField} aria-label="Your idea" maxLength={20_000} placeholder="What is it about, who is it for, and how long should it be?"
+      <textarea id="agent-idea" dir="auto" ref={ideaField} aria-label="Your idea" maxLength={20_000} placeholder="What is it about, who is it for, and how long should it be?"
         value={text} disabled={task.busy} onChange={(e) => patch({ text: e.target.value })}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
@@ -141,7 +141,7 @@ export default function VideoAgent() {
       <header><h2 id="ag-plan" tabIndex={-1}>Storyboard</h2><span>{plural(plan.length, 'scene')}{seconds ? `, about ${plural(seconds, 'second')}` : ''}</span>
         <IconButton label="Undo scene change" disabled={!history.length} onClick={undo}><Undo2 size={16} /></IconButton>
       </header>
-      <label className="field"><span>Title</span><input className="input" maxLength={120} value={title} onChange={(e) => { setHistory([]); patch({ title: e.target.value }); }} /></label>
+      <label className="field"><span>Title</span><input id="storyboard-title" className="input" maxLength={120} value={title} onChange={(e) => { setHistory([]); patch({ title: e.target.value }); }} /></label>
       <ol>{plan.map((r, i) => <li key={r.id}>
         <div>
           <b>Scene {i + 1}</b>

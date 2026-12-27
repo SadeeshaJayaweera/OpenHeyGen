@@ -39,7 +39,7 @@ function WordList({ track, edge, cue, choose }: {
   const start = edge === 'start';
   const boundary = start ? 'Scene start' : 'Scene end';
   return <div className="ed-word-picker">
-    {words.length > 18 && <input type="search" className="input" aria-label="Find a script word" placeholder="Find a word" value={query}
+    {words.length > 18 && <input id={`word-search-${edge}`} type="search" className="input" aria-label="Find a script word" placeholder="Find a word" value={query}
       onChange={(event) => { setQuery(event.target.value); setPage(0); }} />}
     <button type="button" className="ed-boundary" aria-pressed={selected === null} onClick={() => choose(null)}>
       {boundary} {selected === null && <Check size={14} />}

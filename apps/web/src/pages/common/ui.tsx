@@ -1,7 +1,7 @@
 import type { Aspect } from '@openheygen/contracts';
 import { BRAND, IconButton, Segmented } from '@openheygen/ui-theme';
 import { ArrowLeft, Check, RectangleHorizontal, RectangleVertical, Search, Square, X } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { useFocusBack } from './focus.ts';
 import './pages.css';
 
@@ -27,11 +27,13 @@ export function Page({ title, heading, intro, className = '', back, beside, tool
 export function Loading({ label = 'Loading' }: { label?: string }) {
   return <div className="pg-loading" role="status"><i aria-hidden="true" />{label}</div>;
 }
-export function SearchBox({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
-  return <label className="pg-search"><span className="sr-only">{label}</span><Search size={16} aria-hidden="true" /><input className="input" type="search" placeholder={label} value={value} onChange={(e) => onChange(e.target.value)} /></label>;
+export function SearchBox({ label, value, onChange, maxLength }: { label: string; value: string; onChange: (v: string) => void; maxLength?: number }) {
+  const id = useId();
+  return <label className="pg-search"><span className="sr-only">{label}</span><Search size={16} aria-hidden="true" /><input id={id} className="input" type="search" placeholder={label} maxLength={maxLength} value={value} onChange={(e) => onChange(e.target.value)} /></label>;
 }
 export function Select({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: ReactNode }) {
-  return <label className="pg-select"><span className="sr-only">{label}</span><select className="input" value={value} onChange={(e) => onChange(e.target.value)}>{children}</select></label>;
+  const id = useId();
+  return <label className="pg-select"><span className="sr-only">{label}</span><select id={id} className="input" value={value} onChange={(e) => onChange(e.target.value)}>{children}</select></label>;
 }
 /** Enter or the tick saves, Escape cancels. back finds what gets the focus afterwards, when the button that opened this is made anew. */
 export function RenameForm({ label, value, back, onSave, onCancel }: { label: string; value: string; back?: () => HTMLElement | null; onSave: (v: string) => void; onCancel: () => void }) {

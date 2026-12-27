@@ -1,7 +1,7 @@
 import type { Avatar, VoiceChoice } from '@openheygen/contracts';
 import { Button, Field, Notice, Popover } from '@openheygen/ui-theme';
 import { ArrowLeft, AudioLines, CircleUserRound, ImagePlus, PenLine, Sparkles, UserRound, Video } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useApp } from '../../services.tsx';
 import { StubButton } from '../../stubs/ui.tsx';
 import { money } from '../common/format.ts';
@@ -24,6 +24,7 @@ type Step = 'first' | 'generate' | 'who';
 
 /** The picture at the left, the questions at the right. withScript also asks for the first words and a voice. */
 export function CreateAvatar({ withScript = false, startsVideo = false, begin = 'first', initial, saveLabel, onSaved }: { initial?: Starter; saveLabel?: string; withScript?: boolean; startsVideo?: boolean; begin?: 'first' | 'generate'; onSaved: (a: Avatar, first: FirstVideo) => void | Promise<void> }) {
+  const nameId = useId();
   const app = useApp(); const file = useRef<HTMLInputElement>(null);
   const [step, setStep] = useState<Step>(begin); const [made, setMade] = useState(false); const [photo, setPhoto] = useState<Blob | null>(null); const [name, setName] = useState<string>(initial?.name ?? '');
   const [starter, setStarter] = useState(initial);
@@ -85,7 +86,7 @@ export function CreateAvatar({ withScript = false, startsVideo = false, begin = 
         {step === 'generate' ? <><SetupNotice stage="image" purpose="Generating a person" />
           {image ? <><Field label="Describe a made-up person" help="Do not name or describe a real person."><textarea className="input" rows={3} maxLength={1000} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="A friendly science teacher in her fifties, green cardigan" /></Field>
             <p className="small muted" aria-live="polite">{making.busy ? progressText(making.progress, 'Working...') : `Cost: ${money(image.adapter.image?.estimate() ?? { usd: null, note: 'not known' })}`}</p><DataNote stage="image" /></> : null}{trouble}</> : null}
-        {step === 'who' ? <>{trouble}<Field label="Name"><input className="input" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} /></Field>
+        {step === 'who' ? <>{trouble}<Field label="Name"><input id={nameId} className="input" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} /></Field>
           <ConsentFields key={String(made)} value={consent} onChange={setConsent} {...(made ? { only: 'synthetic' as const } : {})} />
           {face.kind !== 'none' ? <p className="small muted">Saving keeps the photo in this browser. What {face.provider.manifest.name} is sent when you create a video: {face.provider.manifest.dataSent}</p> : null}
           {made && !starter ? <button type="button" className="mk-back" onClick={() => setStep('generate')}><UserRound size={14} aria-hidden="true" />Generate another person</button> : null}</> : null}

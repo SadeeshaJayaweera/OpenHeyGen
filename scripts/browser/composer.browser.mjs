@@ -110,6 +110,10 @@ async function reviewSpanishCopy(page) {
   await button(page, 'Project menu').click();
   await page.getByRole('menuitem', { name: 'Make a translated copy' }).click();
   await button(page, 'Translate to: Choose languages').click();
+  const search = page.getByRole('searchbox', { name: 'Search languages' });
+  await expect(search).toHaveAttribute('maxlength', '60');
+  await search.fill('span');
+  await expect(page.getByRole('checkbox', { name: 'French', exact: true })).toHaveCount(0);
   await page.getByRole('checkbox', { name: 'Spanish', exact: true }).check();
   await page.keyboard.press('Escape');
   await button(page, 'Start').click();

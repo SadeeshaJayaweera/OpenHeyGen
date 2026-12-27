@@ -55,8 +55,8 @@ function TextTools({ element: e, set }: { element: TextElement; set: (patch: Par
   const [draft, setDraft] = useState<string | null>(null); const align = ALIGN[e.align]; const Icon = align.icon;
   const size = (value: string) => { const n = Math.round(Number(value)); if (n >= 10) set({ size: Math.min(300, n) }, 'size'); };
   return <>
-    <label className="ed-act"><span className="sr-only">Text weight</span><select value={e.weight} onChange={(ev) => set({ weight: Number(ev.target.value) as TextElement['weight'] }, 'weight')}><option value={400}>Regular</option><option value={600}>Bold</option><option value={800}>Heavy</option></select></label>
-    <label className="ed-act"><span className="sr-only">Text size</span><input type="number" data-doc min={10} max={300} value={draft ?? e.size} onChange={(ev) => { setDraft(ev.target.value); size(ev.target.value); }} onBlur={() => setDraft(null)} /></label>
+    <label className="ed-act"><span className="sr-only">Text weight</span><select id="text-weight" value={e.weight} onChange={(ev) => set({ weight: Number(ev.target.value) as TextElement['weight'] }, 'weight')}><option value={400}>Regular</option><option value={600}>Bold</option><option value={800}>Heavy</option></select></label>
+    <label className="ed-act"><span className="sr-only">Text size</span><input id="text-size" type="number" data-doc min={10} max={300} value={draft ?? e.size} onChange={(ev) => { setDraft(ev.target.value); size(ev.target.value); }} onBlur={() => setDraft(null)} /></label>
     <button type="button" className="ed-act" aria-label={`Text is aligned ${align.name}. Change it`} title={`Aligned ${align.name}`} onClick={() => set({ align: align.next }, 'align')}><Icon size={15} /></button>
   </>;
 }
@@ -65,7 +65,7 @@ export function AvatarToolbar() {
   const { state, scene, openTool } = useEditor(); const { layout } = scene;
   return <div className="ed-toolbar" role="toolbar" aria-label="Avatar options">
     <button type="button" className="ed-act" onClick={() => openTool('avatar', 'replace')}><Repeat2 size={14} />Replace</button>
-    <label className="ed-act"><Image size={14} aria-hidden="true" /><span className="sr-only">Avatar layout</span><select value={layout.mode} onChange={(e) => { const mode = e.target.value as AvatarLayout['mode']; state.updateScene(scene.id, { layout: { ...layout, mode, ...LAYOUTS[mode].start } }); }}>
+    <label className="ed-act"><Image size={14} aria-hidden="true" /><span className="sr-only">Avatar layout</span><select id="avatar-layout" value={layout.mode} onChange={(e) => { const mode = e.target.value as AvatarLayout['mode']; state.updateScene(scene.id, { layout: { ...layout, mode, ...LAYOUTS[mode].start } }); }}>
       {Object.entries(LAYOUTS).map(([id, { name }]) => <option key={id} value={id}>{name}</option>)}</select></label>
     <button type="button" className="ed-act" onClick={() => { openTool('avatar'); setTimeout(() => document.getElementById('ed-background')?.scrollIntoView({ block: 'start' }), 60); }}><Palette size={14} />Background</button>
     <StubButton stub="studio-remove-background" className="ed-act"><UserRoundX size={14} aria-hidden="true" />Remove background</StubButton><Motion />

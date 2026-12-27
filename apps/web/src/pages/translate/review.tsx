@@ -69,14 +69,14 @@ export function Review({ ref, project, lines, results, onEdit, onSaved, task }: 
       return <li key={i} className="card">
         <div><h3>{label}, original</h3><p dir="auto">{line.text}</p></div>
         <Field label={`${label}, ${now.language}`}>
-          <textarea className="input" dir="auto" value={now.texts[i]}
+          <textarea id={`translation-line-${i}`} className="input" dir="auto" value={now.texts[i]}
             onChange={(e) => onEdit({ ...now, texts: now.texts.with(i, e.target.value) })} />
         </Field>
       </li>;
     })}</ol>
     <div className="card pg-panel">
       <Field label={`Voice for the ${now.language} project`} help={`Pick a voice that speaks ${now.language}. You can change it later in the studio.`}>
-        <select className="input" value={voiceId} onChange={(e) => setPicked(new Map(picked).set(now.language, e.target.value))}>
+        <select id="translation-voice" className="input" value={voiceId} onChange={(e) => setPicked(new Map(picked).set(now.language, e.target.value))}>
           <option value="">Keep the current voices</option>
           {voices?.map((v) => <option key={v.id} value={v.id}>{[v.name, v.language].filter(Boolean).join(', ')}</option>)}
         </select>
