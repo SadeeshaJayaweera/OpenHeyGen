@@ -56,6 +56,9 @@ export async function openStore(name = 'ov-studio', migrations: DbMigration[] = 
     return db;
   };
   const listeners = new Set<(collection: string) => void>();
+  const notify = (store: string) => { for (const listener of [...listeners]) listener(store); };
+  const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel(`openheygen.store.${name}`) : null;
+  if (channel) channel.onmessage = (e) => { if (typeof e.data === 'string') notify(e.data); };
 
   function collection<T extends { id: string; createdAt: number; updatedAt?: number }>(store: CollectionName, read: (raw: T) => T = (v) => v): Collection<T> {
     const write = async (action: (s: IDBObjectStore) => void) => {
@@ -65,7 +68,8 @@ export async function openStore(name = 'ov-studio', migrations: DbMigration[] = 
         tx.onabort = () => reject(writeError(tx.error));
         action(tx.objectStore(store));
       });
-      for (const listener of [...listeners]) listener(store);
+      notify(store);
+      try { channel?.postMessage(store); } catch { /* channel closed */ }
     };
     const reader = async () => (await connection()).transaction(store).objectStore(store);
     return {

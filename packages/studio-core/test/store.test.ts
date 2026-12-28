@@ -83,3 +83,13 @@ test('copying a scene gives new ids and shares nothing', () => {
   const copy = createScene(from);
   expect(copy.id).not.toBe(from.id); expect(copy.elements[0]!.id).not.toBe('e'); expect(copy.layout).toEqual(from.layout); expect(copy.layout).not.toBe(from.layout);
 });
+
+test('broadcasts writes to other tabs via BroadcastChannel', async () => {
+  const [a, b] = [await openStore('sync'), await openStore('sync')];
+  const seenB: string[] = [];
+  const off = b.subscribe((c) => seenB.push(c));
+  await a.projects.put({ ...createProject(), id: 'p1', updatedAt: 1 });
+  await new Promise((r) => setTimeout(r, 20));
+  off();
+  expect(seenB).toEqual(['projects']);
+});
