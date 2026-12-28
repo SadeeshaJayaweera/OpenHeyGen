@@ -53,6 +53,13 @@ describe('history', () => {
     state.undo(); expect(current().project.scenes[0]!.take!.inputHash).toBe('old');
     state.redo(); expect(current().project.scenes[0]!.take!.inputHash).toBe('new');
   });
+  it('does not overwrite the current take when inputs changed mid-generation', () => {
+    const before = current().project.scenes[0]!;
+    state.setTake('a', before, take('old'));
+    state.updateScene('a', { script: 'edited while running' });
+    state.setTake('a', before, take('stale'));
+    expect(current().project.scenes[0]!.take!.inputHash).toBe('old');
+  });
 });
 
 describe('scenes and selection', () => {

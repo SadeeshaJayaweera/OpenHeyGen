@@ -128,9 +128,9 @@ export class EditorState {
   /** Not an undo step: a take costs money, so undo must never throw one away. */
   setTake(sceneId: string, from: Scene, take: SceneTake): void {
     const inputs = takeInputs(from);
-    const apply = (p: Project, always = false): Project => ({ ...p, scenes: p.scenes.map((s) => (s.id === sceneId && (always || takeInputs(s) === inputs) ? { ...s, take } : s)) });
-    this.past = this.past.map((p) => apply(p)); this.future = this.future.map((p) => apply(p));
-    this.commit(apply(this.snap.project, true));
+    const apply = (p: Project): Project => ({ ...p, scenes: p.scenes.map((s) => (s.id === sceneId && takeInputs(s) === inputs ? { ...s, take } : s)) });
+    this.past = this.past.map(apply); this.future = this.future.map(apply);
+    this.commit(apply(this.snap.project));
   }
   undo(): void { const p = this.past.at(-1); if (!p) return; this.past = this.past.slice(0, -1); this.future = [this.snap.project, ...this.future]; this.lastKey = undefined; this.commit(p); }
   redo(): void { const p = this.future[0]; if (!p) return; this.future = this.future.slice(1); this.past = [...this.past, this.snap.project]; this.lastKey = undefined; this.commit(p); }
