@@ -72,7 +72,7 @@ async function runJob(c: Client, ctx: RunContext, what: 'video' | 'voice', endpo
   ctx.onProgress?.({ phase: 'queued' });
   try {
     await poll(c, {
-      everyMs: 3000, timeoutMs: 3_600_000, timeoutMessage: `${NAME} did not finish within an hour, so the job was stopped. Try a shorter scene or 480p.`,
+      everyMs: 3000, timeoutMs: 3_600_000, timeoutMessage: `${NAME} did not finish within an hour. The job may still finish and be charged. ${ctx.job ? 'Try again to go on waiting for the same job. You will not pay for it twice.' : `Check your ${NAME} account before you try again.`}`,
       patienceMs: 1_800_000,
       lostMessage: `Lost the connection to ${NAME}. The job may still finish and be charged. ${ctx.job ? 'Try again to go on waiting for the same job. You will not pay for it twice.' : `Check your ${NAME} account before you try again.`}`,
       onFault: () => ctx.onProgress?.({ phase: 'running', note: 'Connection lost. Waiting for it to come back' }),
@@ -91,8 +91,7 @@ async function runJob(c: Client, ctx: RunContext, what: 'video' | 'voice', endpo
     });
     return await c.get(result);
   } catch (e) {
-    if (ctx.signal.aborted || (e instanceof ProviderError && e.code === 'timeout' && !(e instanceof HttpError))) { c.tellToStop(cancel, 'PUT'); await ctx.job?.over(); }
-    if (ctx.signal.aborted) throw c.fail('cancelled', `Cancelled. If the ${what} had already started, ${NAME} may still charge you.`);
+    if (ctx.signal.aborted) { c.tellToStop(cancel, 'PUT'); await ctx.job?.over(); throw c.fail('cancelled', `Cancelled. If the ${what} had already started, ${NAME} may still charge you.`); }
     if (isGone(e)) throw await jobGone(ctx, ID, NAME);
     // The model refused the photo, voice or text. Nothing is left to collect.
     if (e instanceof HttpError && e.status === 422) await ctx.job?.over();

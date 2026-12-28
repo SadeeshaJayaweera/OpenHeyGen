@@ -60,3 +60,16 @@ it('cancels the job at fal', async () => {
   expect((await failure(t.run)).code).toBe('cancelled'); await advance(500);
   expect(t.to(`PUT ${JOB}/cancel`)).toHaveLength(1);
 });
+it('keeps the job ticket on polling timeout so a late completion can be collected', async () => {
+  let cleared = false;
+  const s = server({ ...routes(), [`GET ${JOB}/status`]: status('IN_PROGRESS') });
+  const c = context(s.fetch, { apiKey: KEY });
+  const job = { resume: undefined, sending: async () => {}, accepted: async () => {}, over: async () => { cleared = true; } };
+  const run = fal.talkingPhoto!.animate({ photo: blob('image/jpeg'), audio: blob('audio/wav'), durationSec: 10, resolution: '480p' }, { ...c.ctx, job });
+  run.catch(() => {});
+  await advance(3_610_000);
+  const err = await failure(run);
+  expect(err.code).toBe('timeout');
+  expect(cleared).toBe(false);
+  expect(s.to(`PUT ${JOB}/cancel`)).toHaveLength(0);
+});
